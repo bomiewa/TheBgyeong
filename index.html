@@ -184,7 +184,8 @@ let currentTab = 'day';
 let unsubTasks = null;
 let unsubDay = {};
 
-function toStr(d){ return d.toISOString().split('T')[0]; }
+// 기기 현지 시간 기준 날짜 (toISOString은 UTC라 한국에서는 하루 밀림)
+function toStr(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function todayStr(){ return toStr(new Date()); }
 function isPast(d){ return d < todayStr(); }
 function isFuture(d){ return d > todayStr(); }

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>내 대시보드 — TheBgyeong</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh}
+[hidden]{display:none!important}
+h2{font-size:15px;font-weight:600}
+.today-card{background:#fff;border:1px solid #e8e8e6;border-radius:12px;padding:16px;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.today-date{font-size:22px;font-weight:600}
+.today-sub{font-size:12px;color:#777;margin-top:4px}
+.weather{display:flex;align-items:center;gap:12px}
+.weather-icon{font-size:34px;line-height:1}
+.weather-temp{font-size:22px;font-weight:600}
+.loc-link{background:none;border:none;padding:4px 0;font:inherit;font-size:12px;color:#185fa5;cursor:pointer;text-decoration:underline}
+.today-card{margin:0;padding:10px 16px;flex-wrap:nowrap}
+.links{display:flex;flex-direction:column;gap:6px;font-size:13px;text-align:right;white-space:nowrap}
+.links a{color:#185fa5}
+/* 한 화면 요약: 높이를 화면에 맞춰 스크롤 없이 꽉 채움 */
+#home{height:100vh;height:100dvh;padding:10px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;min-height:0}
+.tile{background:#fff;border:1px solid #e8e8e6;border-radius:12px;padding:12px;display:flex;flex-direction:column;min-width:0;min-height:0;color:inherit;text-decoration:none;overflow:hidden}
+.tile:hover,.tile:focus-visible{border-color:#888}
+.tile-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;flex-shrink:0}
+.tile-body{flex:1;min-height:0;overflow:hidden;position:relative}
+.tile .row{padding:6px 0;gap:6px}
+.tile .row .text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{height:100%;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:minmax(0,1fr);text-align:center;font-size:13px;align-items:center}
+.mini .dow{font-size:11px;color:#777}
+.mini .today{background:#1a1a1a;color:#fff;border-radius:6px;font-weight:600}
+.mini .has{text-decoration:underline;text-decoration-color:#378add;text-decoration-thickness:3px;text-underline-offset:3px}
+#detail{max-width:900px;margin:0 auto;padding:10px 10px 40px;display:grid;gap:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#f5f5f3;padding:6px 0;z-index:1}
+.bar a{text-decoration:none}
+.date-nav{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.panel{background:#fff;border:1px solid #e8e8e6;border-radius:12px;padding:16px;min-width:0}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.muted{font-size:12px;color:#777}
+.btn{padding:8px 12px;font-size:13px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f5f5f3}
+.btn.primary,.btn.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+input,select{padding:8px 10px;font:inherit;font-size:14px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#1a1a1a;min-width:0}
+form{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+form .grow{flex:1 1 130px}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f0f0ee;font-size:14px}
+.row .text{flex:1;min-width:0;overflow-wrap:anywhere}
+.row input[type=checkbox]{width:18px;height:18px;flex-shrink:0}
+.row.done .text{color:#777;text-decoration:line-through}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:#e6f1fb;color:#185fa5;white-space:nowrap}
+.tag.late{background:#fcebeb;color:#a32d2d}
+.del{background:none;border:none;color:#888;font-size:18px;cursor:pointer;padding:2px 6px}
+.del:hover{color:#a32d2d}
+.empty{font-size:13px;color:#777;padding:8px 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal .dow{font-size:11px;color:#777;padding:4px 0}
+.day{border:1px solid transparent;background:none;border-radius:8px;min-height:40px;font:inherit;font-size:13px;color:inherit;cursor:pointer;position:relative}
+.day:hover{background:#f5f5f3}
+.day.today{border-color:#3b6d11;color:#3b6d11;font-weight:600}
+.day.sel{background:#1a1a1a;color:#fff}
+.day.has::after{content:'';position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#378add}
+.hour{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;align-items:center;padding:3px 0;font-size:12px;color:#777}
+.hour.now{color:#3b6d11;font-weight:600}
+.hour.now input{border-color:#3b6d11}
+.hour input{width:100%}
+.hour .tag{display:inline-block;margin:0 4px 3px 0;white-space:normal}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0;text-align:center;font-size:11px;color:#777}
+.week b{display:block;font-size:13px;color:#1a1a1a;padding:6px 0;background:#f5f5f3;border-radius:6px;margin-top:3px}
+.week .did b{background:#eaf3de;color:#3b6d11}
+.foot{margin-top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:899px){input,select{font-size:16px}}
+@media(max-width:599px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}
+  #home{padding:8px;gap:8px}
+  .tile{padding:10px}
+  .mini{font-size:11px}
+  .today-card{padding:10px 12px;gap:8px}
+  .today-date,.weather-temp{font-size:16px}
+  .weather-icon{display:none}
+}
+</style>
+</head>
+<body>
+<main id="home">
+  <div class="today-card">
+    <div>
+      <div class="today-date" id="today-date"></div>
+      <div class="today-sub" id="today-year"></div>
+    </div>
+    <div class="weather">
+      <span class="weather-icon" id="weather-icon" aria-hidden="true"></span>
+      <div>
+        <div class="weather-temp" id="weather-temp">날씨 불러오는 중...</div>
+        <div class="today-sub" id="weather-detail"></div>
+        <div class="today-sub"><span id="weather-place"></span> · <button class="loc-link" id="weather-locate">현재 위치로 변경</button></div>
+      </div>
+    </div>
+    <div class="links"><a href="index.html">펜션 업무</a><a href="#backup">백업</a></div>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="#calendar"><div class="tile-head"><h2>달력</h2><span class="muted" id="n-cal"></span></div><div class="tile-body" id="t-cal"></div></a>
+    <a class="tile" href="#calendar"><div class="tile-head"><h2>내 일정</h2><span class="muted" id="n-events"></span></div><div class="tile-body" id="t-events"></div></a>
+    <a class="tile" href="#todo"><div class="tile-head"><h2>오늘 할 일</h2><span class="muted" id="n-todos"></span></div><div class="tile-body" id="t-todos"></div></a>
+    <a class="tile" href="#hours"><div class="tile-head"><h2>시간대별 할 일</h2><span class="muted" id="n-hours"></span></div><div class="tile-body" id="t-hours"></div></a>
+    <a class="tile" href="#staff"><div class="tile-head"><h2>직원 지시</h2><span class="muted" id="n-staff"></span></div><div class="tile-body" id="t-staff"></div></a>
+    <a class="tile" href="#study"><div class="tile-head"><h2>아이들 학습</h2><span class="muted" id="n-study"></span></div><div class="tile-body" id="t-study"></div></a>
+  </div>
+</main>
+
+<main id="detail" hidden>
+  <div class="bar"><a class="btn" href="#">‹ 전체 보기</a>
+    <div class="date-nav" id="date-nav"><button class="btn" id="day-prev" aria-label="이전 날">‹</button><span class="sel-label"></span><button class="btn" id="day-next" aria-label="다음 날">›</button></div></div>
+      <section class="panel" data-view="calendar" hidden>
+        <div class="head"><h2 id="cal-title"></h2><div>
+          <button class="btn" id="cal-prev" aria-label="이전 달">‹</button>
+          <button class="btn" id="cal-today">오늘</button>
+          <button class="btn" id="cal-next" aria-label="다음 달">›</button></div></div>
+        <div class="cal" id="cal"></div>
+      </section>
+      <section class="panel" data-view="calendar" hidden>
+        <div class="head"><h2>내 일정</h2><span class="muted sel-label"></span></div>
+        <form id="event-form"><input type="time" name="time" aria-label="시간 (선택)"><input class="grow" name="text" placeholder="일정" aria-label="일정" required><button class="btn primary">추가</button></form>
+        <div id="events"></div>
+      </section>
+      <section class="panel" data-view="todo" hidden>
+        <div class="head"><h2 id="todo-title">오늘 할 일</h2><span class="muted" id="todo-count"></span></div>
+        <form id="todo-form"><input class="grow" name="text" placeholder="할 일" aria-label="할 일" required><button class="btn primary">추가</button></form>
+        <div id="todos"></div>
+      </section>
+      <section class="panel" data-view="hours" hidden>
+        <div class="head"><h2>시간대별 할 일</h2><span class="muted sel-label"></span></div>
+        <div id="hours"></div>
+      </section>
+      <section class="panel" data-view="staff" hidden>
+        <div class="head"><h2>직원 지시사항</h2><button class="btn" id="staff-copy">미완료 복사</button></div>
+        <form id="staff-form"><input name="who" placeholder="직원" aria-label="직원 (비우면 전체)" style="width:90px"><input class="grow" name="text" placeholder="지시할 내용" aria-label="지시할 내용" required><button class="btn primary">추가</button></form>
+        <div id="staff"></div>
+      </section>
+      <section class="panel" data-view="study" hidden>
+        <div class="head"><h2>아이들 학습</h2><span class="muted sel-label"></span></div>
+        <div class="head" style="justify-content:flex-start"><span id="kids"></span><button class="btn" id="kid-add">+ 아이 추가</button></div>
+        <div id="study-area">
+          <form id="study-form"><input name="subject" placeholder="과목" aria-label="과목" style="width:90px" required><input class="grow" name="text" placeholder="내용 (예: 32~35쪽)" aria-label="학습 내용"><input type="number" name="min" min="0" max="1440" placeholder="분" aria-label="공부 시간(분)" style="width:70px"><button class="btn primary">추가</button></form>
+          <div id="study"></div>
+          <div class="week" id="week"></div>
+          <div class="muted" id="study-sum"></div>
+          <button class="loc-link" id="kid-del">이 아이 삭제</button>
+        </div>
+      </section>
+      <section class="panel" data-view="backup" hidden>
+        <div class="head"><h2>백업</h2></div>
+        <div class="foot"><button class="btn" id="export">백업 저장</button><button class="btn" id="import">백업 불러오기</button><input type="file" id="file" accept=".json,application/json" hidden>
+    <span class="muted">내용은 이 기기의 이 브라우저에만 저장돼요.</span></div>
+      </section>
+</main>
+
+<script>
+// ── 오늘 날짜 + 날씨 (Open-Meteo, API 키 불필요) ──────────
+(() => {
+  const DEFAULT_PLACE = {name:'서울', lat:37.5665, lon:126.978}; // 펜션 위치로 바꾸세요
+  const $ = id => document.getElementById(id);
+  let place = DEFAULT_PLACE;
+  try { place = JSON.parse(localStorage.getItem('weatherPlace')) || DEFAULT_PLACE; } catch(e) {}
+
+  function showDate(){
+    const d = new Date();
+    $('today-date').textContent = d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
+    $('today-year').textContent = d.getFullYear()+'년';
+  }
+
+  function describe(c){
+    if(c===0) return ['☀️','맑음'];
+    if(c<=2) return ['🌤️','구름 조금'];
+    if(c===3) return ['☁️','흐림'];
+    if(c===45||c===48) return ['🌫️','안개'];
+    if(c>=51&&c<=57) return ['🌦️','이슬비'];
+    if((c>=61&&c<=67)||(c>=80&&c<=82)) return ['🌧️','비'];
+    if((c>=71&&c<=77)||c===85||c===86) return ['🌨️','눈'];
+    if(c>=95) return ['⛈️','뇌우'];
+    return ['','날씨 정보'];
+  }
+
+  async function loadWeather(){
+    const target = place;
+    $('weather-place').textContent = target.name;
+    try {
+      const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lon}`+
+        '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1');
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const w = await res.json();
+      if(target!==place) return; // 그사이 위치가 바뀜
+      const [icon,text] = describe(w.current.weather_code);
+      const rain = w.daily.precipitation_probability_max[0];
+      $('weather-icon').textContent = icon;
+      $('weather-temp').textContent = `${Math.round(w.current.temperature_2m)}° ${text}`;
+      $('weather-detail').textContent = `최저 ${Math.round(w.daily.temperature_2m_min[0])}° / 최고 ${Math.round(w.daily.temperature_2m_max[0])}°`+
+        (rain==null ? '' : ` · 강수확률 ${rain}%`);
+    } catch(e) {
+      if(target!==place) return;
+      $('weather-icon').textContent = '';
+      $('weather-temp').textContent = '날씨를 불러오지 못했어요';
+      $('weather-detail').textContent = '';
+    }
+  }
+
+  $('weather-locate').onclick = () => {
+    if(!navigator.geolocation){ alert('이 브라우저에서는 위치를 사용할 수 없어요'); return; }
+    navigator.geolocation.getCurrentPosition(p => {
+      place = {name:'현재 위치', lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2)};
+      try { localStorage.setItem('weatherPlace', JSON.stringify(place)); } catch(e) {}
+      loadWeather();
+    }, () => alert('위치를 가져오지 못했어요. 브라우저의 위치 권한을 확인해주세요'), {timeout:10000});
+  };
+
+  showDate(); loadWeather();
+  setInterval(showDate, 60*1000);
+  setInterval(loadWeather, 30*60*1000);
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = 'myDashboard';
+  const $ = id => document.getElementById(id);
+  const LISTS = ['events','todos','staff','kids','study'];
+  const pad = n => String(n).padStart(2,'0');
+  const toStr = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const parse = s => new Date(s+'T00:00:00');
+  const short = s => parse(s).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric',weekday:'short'});
+  const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+  function normalize(x){
+    if(!x || typeof x!=='object' || Array.isArray(x)) throw new Error('형식 오류');
+    const out = {hours: x.hours && typeof x.hours==='object' ? x.hours : {}};
+    for(const k of LISTS){
+      if(x[k]!==undefined && !Array.isArray(x[k])) throw new Error('형식 오류');
+      out[k] = x[k] || [];
+    }
+    return out;
+  }
+  function load(){
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return normalize({});
+    try { return normalize(JSON.parse(raw)); }
+    catch(e){ localStorage.setItem(KEY+'-damaged-'+Date.now(), raw); return normalize({}); }
+  }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(data)); }
+    catch(e){ alert('저장하지 못했어요. 브라우저 저장 공간을 확인해주세요'); }
+  }
+
+  let data = load();
+  let today = toStr(new Date()), sel = today, kid = data.kids[0]?.id;
+  let month = parse(today); month.setDate(1);
+
+  function el(tag, props={}, ...children){
+    const n = Object.assign(document.createElement(tag), props);
+    n.append(...children.filter(c => c!=null));
+    return n;
+  }
+  function row(list, item, {check=true, tags=[], text}){
+    const r = el('div',{className:'row'+(item.done?' done':'')});
+    if(check) r.append(el('input',{type:'checkbox',checked:!!item.done,ariaLabel:text+' 완료',onchange:e=>{
+      item.done = e.target.checked; item.doneDate = item.done ? today : null; commit();
+    }}));
+    r.append(...tags, el('span',{className:'text',textContent:text}), el('button',{className:'del',textContent:'×',ariaLabel:text+' 삭제',onclick:()=>{
+      if(!confirm(`"${text}" 삭제할까요?`)) return;
+      data[list] = data[list].filter(x=>x!==item); commit();
+    }}));
+    return r;
+  }
+  const tag = (t,late) => el('span',{className:'tag'+(late?' late':''),textContent:t});
+  const fill = (id, rows, empty) => $(id).replaceChildren(...(rows.length?rows:[el('div',{className:'empty',textContent:empty})]));
+  // 그날 항목 + 오늘을 볼 때는 지난 미완료와 오늘 끝낸 지난 항목
+  const forDay = list => list.filter(x => x.date===sel || (sel===today && x.date<today && (!x.done || x.doneDate===today)))
+    .sort((a,b)=>(!!a.done-!!b.done)||a.date.localeCompare(b.date));
+  const late = x => x.date<sel ? [tag(short(x.date),true)] : [];
+  const eventsOn = d => data.events.filter(e=>e.date===d).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+
+  function renderCal(){
+    $('cal-title').textContent = month.toLocaleDateString('ko-KR',{year:'numeric',month:'long'});
+    const cells = [...'일월화수목금토'].map(d=>el('div',{className:'dow',textContent:d}));
+    for(let i=0;i<month.getDay();i++) cells.push(el('div'));
+    const last = new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
+    const busy = new Set(data.events.map(e=>e.date));
+    for(let i=1;i<=last;i++){
+      const d = toStr(new Date(month.getFullYear(),month.getMonth(),i));
+      cells.push(el('button',{className:'day'+(d===today?' today':'')+(d===sel?' sel':'')+(busy.has(d)?' has':''),textContent:i,
+        ariaLabel:short(d)+(busy.has(d)?' 일정 있음':''),onclick:()=>{sel=d;render();}}));
+    }
+    $('cal').replaceChildren(...cells);
+  }
+  function renderHours(){
+    const day = data.hours[sel]||{}, now = new Date().getHours();
+    $('hours').replaceChildren(...Array.from({length:24},(_,h)=>h).filter(h=>h>=6||day[h]||eventsOn(sel).some(e=>e.time&&+e.time.slice(0,2)===h)).map(h=>
+      el('label',{className:'hour'+(sel===today&&h===now?' now':'')}, pad(h)+':00', el('div',{},
+        ...eventsOn(sel).filter(e=>e.time&&+e.time.slice(0,2)===h).map(e=>tag(e.time+' '+e.text)),
+        el('input',{value:day[h]||'',ariaLabel:h+'시 할 일',oninput:e=>{
+          const target = data.hours[sel] ||= {};
+          if(e.target.value.trim()) target[h]=e.target.value; else delete target[h];
+          if(!Object.keys(target).length) delete data.hours[sel];
+          save();
+        }})))));
+  }
+  function renderStudy(){
+    if(!data.kids.some(k=>k.id===kid)) kid = data.kids[0]?.id;
+    $('kids').replaceChildren(...data.kids.map(k=>el('button',{className:'btn'+(k.id===kid?' on':''),textContent:k.name,style:'margin-right:6px',onclick:()=>{kid=k.id;renderStudy();}})));
+    $('study-area').hidden = !kid;
+    if(!kid) return;
+    const mine = data.study.filter(s=>s.kid===kid);
+    fill('study', mine.filter(s=>s.date===sel).map(s=>row('study',s,{tags:[tag(s.subject)],text:[s.text,s.min?s.min+'분':''].filter(Boolean).join(' · ')||s.subject})), '이 날 학습 기록이 없어요');
+    const days = Array.from({length:7},(_,i)=>{const d=parse(sel);d.setDate(d.getDate()-6+i);return toStr(d);});
+    const done = mine.filter(s=>s.done&&days.includes(s.date));
+    $('week').replaceChildren(...days.map(d=>{
+      const x = done.filter(s=>s.date===d), m = x.reduce((a,s)=>a+(s.min||0),0);
+      return el('div',{className:x.length?'did':''}, parse(d).toLocaleDateString('ko-KR',{weekday:'short'}), el('b',{textContent:m?m+'분':x.length?'✓':'–'}));
+    }));
+    const by = new Map();
+    done.forEach(s=>{const v=by.get(s.subject)||[0,0];v[0]++;v[1]+=s.min||0;by.set(s.subject,v);});
+    $('study-sum').textContent = '최근 7일 완료: '+([...by].map(([k,[n,m]])=>`${k} ${n}회${m?' '+m+'분':''}`).join(', ')||'아직 없어요');
+  }
+  // ── 한 화면 요약 (항상 오늘 기준) ──
+  function tile(id, rows, empty, count=''){
+    const box = $('t-'+id);
+    $('n-'+id).textContent = count;
+    if(!rows.length){ box.replaceChildren(el('div',{className:'empty',textContent:empty})); return; }
+    box.replaceChildren(...rows);
+    let hiddenCount = 0;
+    const more = el('div',{className:'muted'});
+    while(box.scrollHeight>box.clientHeight && rows.length>hiddenCount){
+      rows[rows.length-1-hiddenCount].remove();
+      more.textContent = `+${++hiddenCount}개 더`;
+      box.append(more);
+    }
+  }
+  const line = (text, tags=[], done) => el('div',{className:'row'+(done?' done':'')}, ...tags, el('span',{className:'text',textContent:text}));
+  function renderHome(){
+    const now = new Date(), first = new Date(now.getFullYear(),now.getMonth(),1);
+    const last = new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+    const busy = new Set(data.events.map(e=>e.date));
+    $('n-cal').textContent = now.toLocaleDateString('ko-KR',{month:'long'});
+    $('t-cal').replaceChildren(el('div',{className:'mini'},
+      ...[...'일월화수목금토'].map(d=>el('span',{className:'dow',textContent:d})),
+      ...Array.from({length:first.getDay()},()=>el('span')),
+      ...Array.from({length:last},(_,i)=>{
+        const d = toStr(new Date(now.getFullYear(),now.getMonth(),i+1));
+        return el('span',{className:(d===today?'today ':'')+(busy.has(d)?'has':''),textContent:i+1});
+      })));
+    const next = data.events.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
+    tile('events', next.map(e=>line(e.text,[tag([e.date===today?'오늘':short(e.date),e.time].filter(Boolean).join(' '))])), '예정된 일정이 없어요');
+    const todos = forDay(data.todos);
+    tile('todos', todos.map(t=>line(t.text,late(t),t.done)), '할 일이 없어요', todos.length?`${todos.filter(t=>t.done).length}/${todos.length}`:'');
+    const plan = [...Object.entries(data.hours[today]||{}).map(([h,t])=>[pad(h)+':00',t]), ...eventsOn(today).filter(e=>e.time).map(e=>[e.time,e.text])]
+      .filter(([t])=>+t.slice(0,2)>=now.getHours()).sort((a,b)=>a[0].localeCompare(b[0]));
+    tile('hours', plan.map(([t,x])=>line(x,[tag(t)])), '남은 시간 계획이 없어요');
+    const staff = forDay(data.staff);
+    tile('staff', staff.map(x=>line(x.text,[tag(x.who||'전체'),...late(x)],x.done)), '지시사항이 없어요', staff.length?`${staff.filter(x=>x.done).length}/${staff.length}`:'');
+    const from = parse(today); from.setDate(from.getDate()-6);
+    tile('study', data.kids.map(k=>{
+      const mine = data.study.filter(x=>x.kid===k.id), t = mine.filter(x=>x.date===today);
+      const week = mine.filter(x=>x.done&&x.date>=toStr(from)&&x.date<=today);
+      const min = week.reduce((a,x)=>a+(x.min||0),0);
+      return line(`오늘 ${t.filter(x=>x.done).length}/${t.length} · 7일 ${week.length}회${min?' '+min+'분':''}`,[tag(k.name)]);
+    }), '아이를 추가해주세요');
+  }
+  // 상세 화면은 주소(#todo 등)로 열려서 휴대폰 뒤로가기로 돌아올 수 있음
+  function route(){
+    const v = location.hash.slice(1), panels = [...document.querySelectorAll('[data-view]')];
+    const open = panels.some(p=>p.dataset.view===v);
+    panels.forEach(p=>p.hidden = p.dataset.view!==v);
+    $('home').hidden = open; $('detail').hidden = !open; $('date-nav').hidden = v==='backup';
+    if(!open) goToday();
+    render(); scrollTo(0,0);
+  }
+  function goToday(){ sel=today; month=parse(today); month.setDate(1); }
+  function moveDay(n){ const d=parse(sel); d.setDate(d.getDate()+n); sel=toStr(d); month=parse(sel); month.setDate(1); render(); }
+
+  function render(){
+    if(!$('home').hidden){ renderHome(); return; }
+    document.querySelectorAll('.sel-label').forEach(n=>n.textContent=short(sel));
+    renderCal();
+    fill('events', eventsOn(sel).map(e=>row('events',e,{check:false,tags:e.time?[tag(e.time)]:[],text:e.text})), '일정이 없어요');
+    const todos = forDay(data.todos);
+    $('todo-title').textContent = sel===today?'오늘 할 일':short(sel)+' 할 일';
+    $('todo-count').textContent = todos.length?`${todos.filter(t=>t.done).length}/${todos.length} 완료`:'';
+    fill('todos', todos.map(t=>row('todos',t,{tags:late(t),text:t.text})), '할 일이 없어요');
+    fill('staff', forDay(data.staff).map(s=>row('staff',s,{tags:[tag(s.who||'전체'),...late(s)],text:s.text})), '지시사항이 없어요');
+    renderHours(); renderStudy();
+  }
+  function commit(){ save(); render(); }
+
+  function onAdd(id, fn){
+    $(id).onsubmit = e => {
+      e.preventDefault();
+      const v = Object.fromEntries([...new FormData(e.target)].map(([k,x])=>[k,x.trim()]));
+      if(v.text==='' && id!=='study-form') return;
+      if(id==='study-form' && !v.subject) return;
+      fn({id:uid(),date:sel,...v}); e.target.reset(); commit();
+    };
+  }
+  onAdd('event-form', x=>data.events.push(x));
+  onAdd('todo-form', x=>data.todos.push({...x,done:false}));
+  onAdd('staff-form', x=>data.staff.push({...x,done:false}));
+  onAdd('study-form', x=>data.study.push({...x,kid,min:+x.min||0,done:false}));
+
+  const go = n => { month.setMonth(month.getMonth()+n); renderCal(); };
+  $('cal-prev').onclick = () => go(-1);
+  $('cal-next').onclick = () => go(1);
+  $('cal-today').onclick = () => { goToday(); render(); };
+  $('day-prev').onclick = () => moveDay(-1);
+  $('day-next').onclick = () => moveDay(1);
+  $('kid-add').onclick = () => {
+    const name = (prompt('아이 이름')||'').trim();
+    if(name){ kid=uid(); data.kids.push({id:kid,name}); commit(); }
+  };
+  $('kid-del').onclick = () => {
+    const k = data.kids.find(x=>x.id===kid);
+    if(!confirm(`${k.name}의 학습 기록까지 모두 삭제할까요?`)) return;
+    data.kids = data.kids.filter(x=>x!==k); data.study = data.study.filter(s=>s.kid!==k.id); commit();
+  };
+  $('staff-copy').onclick = async () => {
+    const items = forDay(data.staff).filter(s=>!s.done);
+    if(!items.length){ alert('미완료 지시사항이 없어요'); return; }
+    const groups = new Map();
+    items.forEach(s=>{const w=s.who||'전체';groups.set(w,[...(groups.get(w)||[]),'- '+s.text]);});
+    const text = `[${short(sel)} 업무 지시]\n`+[...groups].map(([w,l])=>`\n${w}\n${l.join('\n')}`).join('\n');
+    try { await navigator.clipboard.writeText(text); $('staff-copy').textContent='복사됨'; setTimeout(()=>$('staff-copy').textContent='미완료 복사',1500); }
+    catch(e){ prompt('아래 내용을 복사하세요', text); }
+  };
+  $('export').onclick = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    el('a',{href:url,download:`dashboard-${today}.json`}).click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  $('import').onclick = () => $('file').click();
+  $('file').onchange = async e => {
+    const f = e.target.files[0]; if(!f) return;
+    try {
+      const next = normalize(JSON.parse(await f.text()));
+      if(confirm('현재 내용을 백업 파일 내용으로 바꿀까요?')){ data=next; commit(); }
+    } catch(err){ alert('백업 파일을 읽지 못했어요'); }
+    e.target.value='';
+  };
+  window.addEventListener('storage', e => { if(e.key===KEY){ data=load(); render(); } });
+  let hour = new Date().getHours();
+  setInterval(() => {
+    const d = new Date(), t = toStr(d);
+    if(t===today && d.getHours()===hour) return;
+    if($('hours').contains(document.activeElement)) return; // 입력 중에는 다음 확인 때 갱신
+    hour = d.getHours();
+    if(t!==today){ if(sel===today){ sel=t; month=parse(t); month.setDate(1); } today=t; }
+    render();
+  }, 60*1000);
+  window.addEventListener('hashchange', route);
+  window.addEventListener('resize', () => { if(!$('home').hidden) renderHome(); }); // 접고 펼 때 다시 맞춤
+  route();
+})();
+</script>
+</body>
+</html>

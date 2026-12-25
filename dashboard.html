@@ -7,143 +7,132 @@
 <title>내 대시보드 — TheBgyeong</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f9e8;color:#1d3324;min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f6f4;color:#17251c;min-height:100vh}
 [hidden]{display:none!important}
 h2{font-size:15px;font-weight:600}
-.today-card{background:#fff;border:1px solid #d5e4bd;border-radius:12px;padding:16px;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.today-date{font-size:22px;font-weight:600}
-.today-sub{font-size:12px;color:#5b6b58;margin-top:4px}
-.places{display:flex;gap:28px}
-.place{font-size:12px;font-weight:600;color:#1f6b3a}
-.weather-temp{font-size:19px;font-weight:600;white-space:nowrap}
-.weather .today-sub{margin-top:2px;white-space:nowrap}
 .loc-link{background:none;border:none;padding:4px 0;font:inherit;font-size:12px;color:#1f6b3a;cursor:pointer;text-decoration:underline}
-.today-card{margin:0;padding:10px 16px;flex-wrap:nowrap}
-.links{display:flex;flex-direction:column;gap:6px;font-size:13px;text-align:right;white-space:nowrap}
-.links a{color:#1f6b3a}
-#home .today-card{background:#1f6b3a;border-color:#1f6b3a;color:#fff}
-#home .today-card .today-sub{color:#e3f2d3}
-#home .today-card .place,#home .today-card .links a{color:#ffe169}
-.tile h2,.panel h2{color:#1f6b3a}
 .strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:7px 12px;font-size:13px;border-radius:16px;background:#d9efc2;color:#1d3324;text-decoration:none;white-space:nowrap}
-#home .chip{padding:11px 16px;font-size:15px;border-radius:12px}
-#home .chip.all{background:#1f6b3a;color:#fff;font-weight:600}
-#home .today-date{font-size:30px;font-weight:700;letter-spacing:-.02em}
-#home .weather-temp{font-size:22px}
-#home .place,#home .today-sub{font-size:13px}
-#home .today-card{padding:14px 18px;border-radius:16px}
-.tiles .tile{border:none;border-radius:16px;padding:16px}
-.tiles .tile:active,.tiles .tile:focus-visible{box-shadow:0 0 0 2px #1f6b3a}
-.tile h2{font-size:18px;font-weight:700}
-.tiles .tile .row{padding:8px 0;font-size:16px;border:none;gap:10px}
-.tiles .tile .empty{font-size:15px}
-.tiles .tile .muted{font-size:14px;padding-top:4px}
-.count{font-size:15px;font-weight:600;color:#1f6b3a}
-.tiles .t-main{grid-row:span 2;background:#ffd43b}
-.t-main h2{font-size:22px;color:#1d3324}
-.t-main .count{font-size:20px;color:#1d3324}
-.tiles .t-main .row{font-size:18px;font-weight:500;padding:10px 0}
-.t-main .row:not(.done)::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:#1f6b3a}
-.tiles .t-main .muted,.t-main .empty{color:#1d3324}
-.tiles .t-ev,.tiles .t-kid{background:#d9efc2}
-.tiles .tile .tag{background:none;padding:0;font-size:14px;font-weight:700;color:#1f6b3a;flex:none;min-width:48px}
-.tiles .t-main .tag{min-width:0;color:#8c1d1d}
+.chip{flex:none;padding:7px 13px;font-size:13px;font-weight:600;border-radius:16px;background:#e3f4e6;color:#1f6b3a;text-decoration:none;white-space:nowrap}
+.chip:nth-child(4n+2){background:#fff0b3;color:#6b4e00}
+.chip:nth-child(4n+3){background:#e4eefb;color:#23528c}
+.chip:nth-child(4n+4){background:#ece8fb;color:#54409a}
 .related{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .related:empty{display:none}
 #link-list h3{font-size:13px;color:#1f6b3a;margin:16px 0 2px}
 .row a.text{color:inherit}
 /* 한 화면 요약: 높이를 화면에 맞춰 스크롤 없이 꽉 채움 */
-#home{height:100vh;height:100dvh;padding:10px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1.4fr) minmax(0,1fr);gap:10px;min-height:0}
-.tile{background:#fff;border:1px solid #d5e4bd;border-radius:12px;padding:12px;display:flex;flex-direction:column;min-width:0;min-height:0;color:inherit;text-decoration:none;overflow:hidden}
-.tile:hover,.tile:focus-visible{border-color:#6f8068}
-.tile-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;flex-shrink:0}
+#home{height:100vh;height:100dvh;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:10px}
+.top{display:flex;align-items:center;gap:10px;padding:0 2px}
+.logo{font-size:13px;font-weight:700;color:#fff;background:#1f6b3a;border-radius:9px;padding:8px 9px}
+.today-date{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.top .muted{flex:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.places{display:contents}
+.stat,.weather,.tile,.go{background:#fff;border:1px solid #e4e9e3;border-radius:14px;color:inherit;text-decoration:none;min-width:0;overflow:hidden;box-shadow:0 1px 3px rgba(23,37,28,.05)}
+.stat,.weather{padding:10px 14px}
+.place,.stat span{display:block;font-size:13px;color:#69756c}
+.weather-temp,.stat b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;margin:2px 0}
+.stat *,.weather *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-sub,.stat em{display:block;font-size:12px;font-style:normal;color:#69756c}
+.meter{height:7px;border-radius:4px;background:#eef1ed;margin-top:8px}
+.meter i{display:block;height:100%;border-radius:4px;background:#f2b705}
+.tiles{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;grid-template-rows:minmax(0,1.4fr) minmax(0,1fr);gap:10px;min-height:0}
+.t-main{grid-row:span 2}
+.tile{padding:14px;display:flex;flex-direction:column;min-height:0}
+.tile:active,.tile:focus-visible,.go:active,.stat:active{border-color:#1f6b3a}
+.tile h2{font-size:16px;font-weight:700}
+.count{font-size:13px;font-weight:600;color:#1f6b3a}
+.tile-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:4px;flex-shrink:0}
 .tile-body{flex:1;min-height:0;overflow:hidden;position:relative}
-.tile .row{padding:6px 0;gap:6px}
+.tile .row{padding:8px 0;gap:8px;font-size:15px}
+.tile .row:first-child{border-top:none}
 .tile .row .text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .tag{font-size:12px;font-weight:600;flex:none}
+.t-main .row:not(.done)::before{content:'';flex:none;width:16px;height:16px;border:1.5px solid #b9c4b8;border-radius:5px}
+.tag.far{background:#eef1ed;color:#4c584f}
+.tag.c1,.tag.soon{background:#e3f4e6;color:#1f6b3a}
+.tag.c2{background:#ece8fb;color:#54409a}
+.nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.go{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:15px;font-weight:700}
+.go i{font-style:normal;font-size:21px;line-height:1}
 .mini{height:100%;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:minmax(0,1fr);text-align:center;font-size:13px;align-items:center}
-.mini .dow{font-size:11px;color:#5b6b58}
-.mini .today{background:#ffd43b;color:#1d3324;border-radius:6px;font-weight:600}
+.mini .dow{font-size:11px;color:#69756c}
+.mini .today{background:#ffd43b;color:#17251c;border-radius:6px;font-weight:600}
 .mini .has{text-decoration:underline;text-decoration-color:#f2b705;text-decoration-thickness:3px;text-underline-offset:3px}
 #detail{max-width:900px;margin:0 auto;padding:10px 10px 40px;display:grid;gap:12px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#f4f9e8;padding:6px 0;z-index:1}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#f4f6f4;padding:6px 0;z-index:1}
 .bar a{text-decoration:none}
 .date-nav{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
-.panel{background:#fff;border:1px solid #d5e4bd;border-radius:12px;padding:16px;min-width:0}
+.panel{background:#fff;border:1px solid #e4e9e3;border-radius:12px;padding:16px;min-width:0}
 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.muted{font-size:12px;color:#5b6b58}
-.btn{padding:8px 12px;font-size:13px;border-radius:8px;border:1px solid #c9d9b2;background:#fff;color:#1d3324;cursor:pointer;white-space:nowrap}
-.btn:hover{background:#f4f9e8}
+.muted{font-size:12px;color:#69756c}
+.btn{padding:8px 12px;font-size:13px;border-radius:8px;border:1px solid #d8dfd6;background:#fff;color:#17251c;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f4f6f4}
 .btn.primary,.btn.on{background:#1f6b3a;color:#fff;border-color:#1f6b3a}
-input,select{padding:8px 10px;font:inherit;font-size:14px;border-radius:8px;border:1px solid #c9d9b2;background:#fff;color:#1d3324;min-width:0}
+input,select{padding:8px 10px;font:inherit;font-size:14px;border-radius:8px;border:1px solid #d8dfd6;background:#fff;color:#17251c;min-width:0}
 form{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 form .grow{flex:1 1 130px}
-.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #e8f0d8;font-size:14px}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eef1ed;font-size:14px}
 .row .text{flex:1;min-width:0;overflow-wrap:anywhere}
 .row input[type=checkbox]{width:18px;height:18px;flex-shrink:0}
-.row.done .text{color:#5b6b58;text-decoration:line-through}
-.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:#fff0b3;color:#1d3324;white-space:nowrap}
+.row.done .text{color:#69756c;text-decoration:line-through}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:#fff0b3;color:#17251c;white-space:nowrap}
 .tag.late{background:#fcebeb;color:#a32d2d}
 .del{background:none;border:none;color:#6f8068;font-size:18px;cursor:pointer;padding:2px 6px}
 .del:hover{color:#a32d2d}
-.empty{font-size:13px;color:#5b6b58;padding:8px 0}
+.empty{font-size:13px;color:#69756c;padding:8px 0}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
-.cal .dow{font-size:11px;color:#5b6b58;padding:4px 0}
+.cal .dow{font-size:11px;color:#69756c;padding:4px 0}
 .day{border:1px solid transparent;background:none;border-radius:8px;min-height:40px;font:inherit;font-size:13px;color:inherit;cursor:pointer;position:relative}
-.day:hover{background:#f4f9e8}
+.day:hover{background:#f4f6f4}
 .day.today{border-color:#1f6b3a;color:#1f6b3a;font-weight:600}
-.day.sel{background:#ffd43b;color:#1d3324}
+.day.sel{background:#ffd43b;color:#17251c}
 .day.has::after{content:'';position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#f2b705}
-.hour{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;align-items:center;padding:3px 0;font-size:12px;color:#5b6b58}
+.hour{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;align-items:center;padding:3px 0;font-size:12px;color:#69756c}
 .hour.now{color:#1f6b3a;font-weight:600}
 .hour.now input{border-color:#1f6b3a}
 .hour input{width:100%}
 .hour .tag{display:inline-block;margin:0 4px 3px 0;white-space:normal}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0;text-align:center;font-size:11px;color:#5b6b58}
-.week b{display:block;font-size:13px;color:#1d3324;padding:6px 0;background:#f4f9e8;border-radius:6px;margin-top:3px}
-.week .did b{background:#d9efc2;color:#1f6b3a}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0;text-align:center;font-size:11px;color:#69756c}
+.week b{display:block;font-size:13px;color:#17251c;padding:6px 0;background:#f4f6f4;border-radius:6px;margin-top:3px}
+.week .did b{background:#e3f4e6;color:#1f6b3a}
 .foot{margin-top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media(max-width:899px){input,select{font-size:16px}}
 @media(max-width:599px){
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);gap:8px}
-  .tiles .t-main{grid-row:auto;grid-column:span 2}
-  #home .today-date{font-size:21px}
-  #home .weather-temp{font-size:17px}
-  .tiles .tile{padding:12px}
-  .tiles .tile .row{font-size:15px;padding:5px 0;gap:6px}
-  .tiles .t-main .row{font-size:17px;padding:6px 0}
-  .tile h2{font-size:16px}
   #home{padding:8px;gap:8px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat,.weather{padding:7px 12px}
+  .weather-temp,.stat b{font-size:16px;margin:0}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.2fr) minmax(0,1.1fr) minmax(0,.8fr);gap:8px}
+  .t-main{grid-row:auto;grid-column:span 2}
   .tile{padding:10px}
+  .tile .row{padding:5px 0;font-size:14px;gap:6px}
+  .tile h2{font-size:15px}
   .mini{font-size:11px}
-  .today-card{padding:10px 12px;gap:8px;flex-wrap:wrap}
-  .today-date,.weather-temp{font-size:16px}
-  .places{order:3;width:100%;gap:8px}
-  .places .weather{flex:1;min-width:0}
-  .links{flex-direction:row;gap:12px}
+  .nav{gap:6px}
+  .go{flex-direction:column;gap:4px;padding:8px 2px;font-size:12px;letter-spacing:-.03em;white-space:nowrap}
+  .today-date{font-size:18px}
 }
 </style>
 </head>
 <body>
 <main id="home">
-  <div class="today-card">
-    <div>
-      <div class="today-date" id="today-date"></div>
-      <div class="today-sub" id="today-year"></div>
-    </div>
+  <div class="top"><span class="logo" aria-hidden="true">MY</span><h1 class="today-date" id="today-date"></h1><span class="muted" id="today-year"></span><a class="chip" href="#backup">백업</a></div>
+  <div class="stats">
     <div class="places" id="weather"></div>
-  <div class="links"><a href="#backup">백업</a></div>
+    <a class="stat" href="#todo"><span>남은 할 일</span><b id="s-todo"></b><div class="meter"><i id="s-meter"></i></div></a>
+    <a class="stat" href="#calendar"><span>다음 일정</span><b id="s-next"></b><em id="s-when"></em></a>
   </div>
   <div class="tiles">
-    <a class="tile t-main" href="#todo"><div class="tile-head"><h2>오늘 할 일</h2><span class="count" id="n-todos"></span></div><div class="tile-body" id="t-todos"></div></a>
-    <a class="tile t-ev" href="#calendar"><div class="tile-head"><h2>다가오는 일정</h2><span class="count" id="n-events"></span></div><div class="tile-body" id="t-events"></div></a>
-    <a class="tile t-cal" href="#calendar"><div class="tile-head"><h2>달력</h2><span class="count" id="n-cal"></span></div><div class="tile-body" id="t-cal"></div></a>
-    <a class="tile t-hr" href="#hours"><div class="tile-head"><h2>시간대별 할 일</h2><span class="count" id="n-hours"></span></div><div class="tile-body" id="t-hours"></div></a>
-    <a class="tile t-kid" href="#study"><div class="tile-head"><h2>아이들 학습</h2><span class="count" id="n-study"></span></div><div class="tile-body" id="t-study"></div></a>
+    <a class="tile t-main" href="#todo"><div class="tile-head"><h2>✅ 오늘 할 일</h2><span class="count" id="n-todos"></span></div><div class="tile-body" id="t-todos"></div></a>
+    <a class="tile t-ev" href="#calendar"><div class="tile-head"><h2>📌 다가오는 일정</h2><span class="count" id="n-events"></span></div><div class="tile-body" id="t-events"></div></a>
+    <a class="tile t-cal" href="#calendar"><div class="tile-head"><h2>📅 달력</h2><span class="count" id="n-cal"></span></div><div class="tile-body" id="t-cal"></div></a>
+    <a class="tile t-hr" href="#hours"><div class="tile-head"><h2>⏰ 시간대별 할 일</h2><span class="count" id="n-hours"></span></div><div class="tile-body" id="t-hours"></div></a>
+    <a class="tile t-kid" href="#study"><div class="tile-head"><h2>📚 아이들 학습</h2><span class="count" id="n-study"></span></div><div class="tile-body" id="t-study"></div></a>
   </div>
-  <nav class="strip" id="strip" aria-label="바로가기"></nav>
+  <nav class="nav" id="nav" aria-label="바로가기"></nav>
+  <nav class="strip" id="strip" aria-label="자주 쓰는 자료"></nav>
 </main>
 
 <main id="detail" hidden>
@@ -400,10 +389,11 @@ form .grow{flex:1 1 130px}
   };
   const line = (text, tags=[], done) => el('div',{className:'row'+(done?' done':'')}, ...tags, el('span',{className:'text',textContent:text}));
   function renderHome(){
-    const go = (t,h) => el('a',{className:'chip all',href:h,textContent:t});
-    const big = related(l=>l.big); // 자주 쓰는 자료는 큰 버튼으로 맨 앞에
-    big.forEach(a=>a.classList.add('all'));
-    $('strip').replaceChildren(...(big.length?big:[go('보수·딥클린 작업','#staff')]), go('펜션 업무','index.html'), go('내 자료','#links'), ...related(l=>l.pin&&!l.big));
+    const go = (icon,t,props) => el('a',{className:'go',...props}, el('i',{textContent:icon,ariaHidden:'true'}), t);
+    const big = data.links.filter(l=>safe(l)&&l.big).map(l=>go(l.icon||'📄',l.name,{href:l.url,target:'_blank',rel:'noopener'}));
+    $('nav').replaceChildren(...(big.length?big:[go('🧹','보수·딥클린',{href:'#staff'})]), go('🏡','펜션 업무',{href:'index.html'}), go('📁','내 자료',{href:'#links'}));
+    $('strip').replaceChildren(...related(l=>l.pin&&!l.big));
+    $('strip').hidden = !$('strip').children.length;
     const now = new Date(), first = new Date(now.getFullYear(),now.getMonth(),1);
     const last = new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
     $('n-cal').textContent = now.toLocaleDateString('ko-KR',{month:'long'});
@@ -415,15 +405,19 @@ form .grow{flex:1 1 130px}
         return el('span',{className:(d===today?'today ':'')+(eventsOn(d).length?'has':''),textContent:i+1});
       })));
     const next = data.events.filter(e=>endOf(e)>=today).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
-    tile('events', next.map(e=>line((e.time&&endOf(e)===e.date?e.time+' ':'')+e.text,[tag(soon(e))])), '예정된 일정이 없어요');
-    const todos = forDay(data.todos);
-    tile('todos', todos.map(t=>line(t.text,late(t),t.done)), '할 일이 없어요', todos.length?`${todos.filter(t=>!t.done).length}개 남음`:'');
+    tile('events', next.map(e=>line((e.time&&endOf(e)===e.date?e.time+' ':'')+e.text,[Object.assign(tag(soon(e)),{className:'tag '+(e.date<=today?'':soon(e)==='내일'?'soon':'far')})])), '예정된 일정이 없어요');
+    $('s-next').textContent = next[0]?next[0].text:'없음';
+    $('s-when').textContent = next[0]?[soon(next[0]),next[0].time].filter(Boolean).join(' '):'';
+    const todos = forDay(data.todos), left = todos.filter(t=>!t.done).length;
+    $('s-todo').textContent = left+'개';
+    $('s-meter').style.width = (todos.length?100*(todos.length-left)/todos.length:0)+'%';
+    tile('todos', todos.map(t=>line(t.text,late(t),t.done)), '할 일이 없어요', todos.length?`${todos.length-left}/${todos.length} 완료`:'');
     const plan = [...Object.entries(data.hours[today]||{}).map(([h,t])=>[pad(h)+':00',t]), ...eventsOn(today).filter(e=>e.time).map(e=>[e.time,e.text])]
       .filter(([t])=>+t.slice(0,2)>=now.getHours()).sort((a,b)=>a[0].localeCompare(b[0]));
     tile('hours', plan.map(([t,x])=>line(x,[tag(t)])), '눌러서 시간 계획을 적어보세요');
-    tile('study', data.kids.map(k=>{
+    tile('study', data.kids.map((k,i)=>{
       const mine = data.study.filter(x=>x.kid===k.id), t = mine.filter(x=>x.date===today);
-      return line(t.length?`${t.filter(x=>x.done).length}/${t.length} 완료`:'오늘 기록 없음',[tag(k.name)]);
+      return line(t.length?`${t.filter(x=>x.done).length}/${t.length} 완료`:'오늘 기록 없음',[Object.assign(tag(k.name),{className:'tag c'+i%3})]);
     }), '아이를 추가해주세요');
   }
   // 상세 화면은 주소(#todo 등)로 열려서 휴대폰 뒤로가기로 돌아올 수 있음

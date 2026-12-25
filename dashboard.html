@@ -24,19 +24,39 @@ h2{font-size:15px;font-weight:600}
 #home .today-card{background:#1f6b3a;border-color:#1f6b3a;color:#fff}
 #home .today-card .today-sub{color:#e3f2d3}
 #home .today-card .place,#home .today-card .links a{color:#ffe169}
-.tile{border-top:4px solid #ffd43b!important}
 .tile h2,.panel h2{color:#1f6b3a}
 .strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:7px 12px;font-size:13px;border-radius:16px;background:#d9efc2;color:#1d3324;text-decoration:none;white-space:nowrap}
-.chip.all{background:#ffd43b;font-weight:600}
+#home .chip{padding:11px 16px;font-size:15px;border-radius:12px}
+#home .chip.all{background:#1f6b3a;color:#fff;font-weight:600}
+#home .today-date{font-size:30px;font-weight:700;letter-spacing:-.02em}
+#home .weather-temp{font-size:22px}
+#home .place,#home .today-sub{font-size:13px}
+#home .today-card{padding:14px 18px;border-radius:16px}
+.tiles .tile{border:none;border-radius:16px;padding:16px}
+.tiles .tile:active,.tiles .tile:focus-visible{box-shadow:0 0 0 2px #1f6b3a}
+.tile h2{font-size:18px;font-weight:700}
+.tiles .tile .row{padding:8px 0;font-size:16px;border:none;gap:10px}
+.tiles .tile .empty{font-size:15px}
+.tiles .tile .muted{font-size:14px;padding-top:4px}
+.count{font-size:15px;font-weight:600;color:#1f6b3a}
+.tiles .t-main{grid-row:span 2;background:#ffd43b}
+.t-main h2{font-size:22px;color:#1d3324}
+.t-main .count{font-size:20px;color:#1d3324}
+.tiles .t-main .row{font-size:18px;font-weight:500;padding:10px 0}
+.t-main .row:not(.done)::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:#1f6b3a}
+.tiles .t-main .muted,.t-main .empty{color:#1d3324}
+.tiles .t-ev,.tiles .t-kid{background:#d9efc2}
+.tiles .tile .tag{background:none;padding:0;font-size:14px;font-weight:700;color:#1f6b3a;flex:none;min-width:48px}
+.tiles .t-main .tag{min-width:0;color:#8c1d1d}
 .related{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .related:empty{display:none}
 #link-list h3{font-size:13px;color:#1f6b3a;margin:16px 0 2px}
 .row a.text{color:inherit}
 /* 한 화면 요약: 높이를 화면에 맞춰 스크롤 없이 꽉 채움 */
-#home{height:100vh;height:100dvh;padding:10px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:10px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;min-height:0}
+#home{height:100vh;height:100dvh;padding:10px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1.4fr) minmax(0,1fr);gap:10px;min-height:0}
 .tile{background:#fff;border:1px solid #d5e4bd;border-radius:12px;padding:12px;display:flex;flex-direction:column;min-width:0;min-height:0;color:inherit;text-decoration:none;overflow:hidden}
 .tile:hover,.tile:focus-visible{border-color:#6f8068}
 .tile-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;flex-shrink:0}
@@ -87,7 +107,14 @@ form .grow{flex:1 1 130px}
 .foot{margin-top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media(max-width:899px){input,select{font-size:16px}}
 @media(max-width:599px){
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);gap:8px}
+  .tiles .t-main{grid-row:auto;grid-column:span 2}
+  #home .today-date{font-size:21px}
+  #home .weather-temp{font-size:17px}
+  .tiles .tile{padding:12px}
+  .tiles .tile .row{font-size:15px;padding:5px 0;gap:6px}
+  .tiles .t-main .row{font-size:17px;padding:6px 0}
+  .tile h2{font-size:16px}
   #home{padding:8px;gap:8px}
   .tile{padding:10px}
   .mini{font-size:11px}
@@ -107,17 +134,16 @@ form .grow{flex:1 1 130px}
       <div class="today-sub" id="today-year"></div>
     </div>
     <div class="places" id="weather"></div>
-  <div class="links"><a href="index.html">펜션 업무</a><a href="#backup">백업</a></div>
+  <div class="links"><a href="#backup">백업</a></div>
   </div>
-  <nav class="strip" id="strip" aria-label="내 자료"></nav>
   <div class="tiles">
-    <a class="tile" href="#calendar"><div class="tile-head"><h2>달력</h2><span class="muted" id="n-cal"></span></div><div class="tile-body" id="t-cal"></div></a>
-    <a class="tile" href="#calendar"><div class="tile-head"><h2>내 일정</h2><span class="muted" id="n-events"></span></div><div class="tile-body" id="t-events"></div></a>
-    <a class="tile" href="#todo"><div class="tile-head"><h2>오늘 할 일</h2><span class="muted" id="n-todos"></span></div><div class="tile-body" id="t-todos"></div></a>
-    <a class="tile" href="#hours"><div class="tile-head"><h2>시간대별 할 일</h2><span class="muted" id="n-hours"></span></div><div class="tile-body" id="t-hours"></div></a>
-    <a class="tile" href="#staff"><div class="tile-head"><h2>직원 지시</h2><span class="muted" id="n-staff"></span></div><div class="tile-body" id="t-staff"></div></a>
-    <a class="tile" href="#study"><div class="tile-head"><h2>아이들 학습</h2><span class="muted" id="n-study"></span></div><div class="tile-body" id="t-study"></div></a>
+    <a class="tile t-main" href="#todo"><div class="tile-head"><h2>오늘 할 일</h2><span class="count" id="n-todos"></span></div><div class="tile-body" id="t-todos"></div></a>
+    <a class="tile t-ev" href="#calendar"><div class="tile-head"><h2>다가오는 일정</h2><span class="count" id="n-events"></span></div><div class="tile-body" id="t-events"></div></a>
+    <a class="tile t-cal" href="#calendar"><div class="tile-head"><h2>달력</h2><span class="count" id="n-cal"></span></div><div class="tile-body" id="t-cal"></div></a>
+    <a class="tile t-hr" href="#hours"><div class="tile-head"><h2>시간대별 할 일</h2><span class="count" id="n-hours"></span></div><div class="tile-body" id="t-hours"></div></a>
+    <a class="tile t-kid" href="#study"><div class="tile-head"><h2>아이들 학습</h2><span class="count" id="n-study"></span></div><div class="tile-body" id="t-study"></div></a>
   </div>
+  <nav class="strip" id="strip" aria-label="바로가기"></nav>
 </main>
 
 <main id="detail" hidden>
@@ -162,7 +188,7 @@ form .grow{flex:1 1 130px}
         </div>
       </section>
       <section class="panel" data-view="links" hidden>
-        <div class="head"><h2>내 자료</h2><span class="muted" id="link-count"></span></div>
+        <div class="head"><h2>내 자료 <span class="muted" id="link-count"></span></h2><a class="btn" href="#staff" style="text-decoration:none">직원 지시 메모</a></div>
         <form id="link-form"><input class="grow" name="name" placeholder="이름" aria-label="자료 이름" required><input class="grow" name="url" type="url" placeholder="https:// 주소" aria-label="자료 주소" pattern="https://.*" required><input name="group" placeholder="묶음 (예: 펜션)" aria-label="묶음" list="groups" style="width:130px"><datalist id="groups"></datalist><button class="btn primary">추가</button></form>
         <input type="search" id="link-find" placeholder="자료 찾기" aria-label="자료 찾기" style="width:100%">
         <div id="link-list"></div>
@@ -368,9 +394,16 @@ form .grow{flex:1 1 130px}
       box.append(more);
     }
   }
+  const soon = e => {
+    const n = Math.round((parse(e.date)-parse(today))/864e5), d = parse(e.date);
+    return n<0?'진행 중':n===0?'오늘':n===1?'내일':`${d.getMonth()+1}/${d.getDate()} ${'일월화수목금토'[d.getDay()]}`;
+  };
   const line = (text, tags=[], done) => el('div',{className:'row'+(done?' done':'')}, ...tags, el('span',{className:'text',textContent:text}));
   function renderHome(){
-    $('strip').replaceChildren(el('a',{className:'chip all',href:'#links',textContent:'내 자료'}), ...related(l=>l.pin));
+    const go = (t,h) => el('a',{className:'chip all',href:h,textContent:t});
+    const big = related(l=>l.big); // 자주 쓰는 자료는 큰 버튼으로 맨 앞에
+    big.forEach(a=>a.classList.add('all'));
+    $('strip').replaceChildren(...(big.length?big:[go('보수·딥클린 작업','#staff')]), go('펜션 업무','index.html'), go('내 자료','#links'), ...related(l=>l.pin&&!l.big));
     const now = new Date(), first = new Date(now.getFullYear(),now.getMonth(),1);
     const last = new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
     $('n-cal').textContent = now.toLocaleDateString('ko-KR',{month:'long'});
@@ -382,20 +415,15 @@ form .grow{flex:1 1 130px}
         return el('span',{className:(d===today?'today ':'')+(eventsOn(d).length?'has':''),textContent:i+1});
       })));
     const next = data.events.filter(e=>endOf(e)>=today).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
-    tile('events', next.map(e=>line(e.text,[tag([e.date===today?'오늘':span(e),e.time].filter(Boolean).join(' '))])), '예정된 일정이 없어요');
+    tile('events', next.map(e=>line((e.time&&endOf(e)===e.date?e.time+' ':'')+e.text,[tag(soon(e))])), '예정된 일정이 없어요');
     const todos = forDay(data.todos);
-    tile('todos', todos.map(t=>line(t.text,late(t),t.done)), '할 일이 없어요', todos.length?`${todos.filter(t=>t.done).length}/${todos.length}`:'');
+    tile('todos', todos.map(t=>line(t.text,late(t),t.done)), '할 일이 없어요', todos.length?`${todos.filter(t=>!t.done).length}개 남음`:'');
     const plan = [...Object.entries(data.hours[today]||{}).map(([h,t])=>[pad(h)+':00',t]), ...eventsOn(today).filter(e=>e.time).map(e=>[e.time,e.text])]
       .filter(([t])=>+t.slice(0,2)>=now.getHours()).sort((a,b)=>a[0].localeCompare(b[0]));
-    tile('hours', plan.map(([t,x])=>line(x,[tag(t)])), '남은 시간 계획이 없어요');
-    const staff = forDay(data.staff);
-    tile('staff', staff.map(x=>line(x.text,[tag(x.who||'전체'),...late(x)],x.done)), '지시사항이 없어요', staff.length?`${staff.filter(x=>x.done).length}/${staff.length}`:'');
-    const from = parse(today); from.setDate(from.getDate()-6);
+    tile('hours', plan.map(([t,x])=>line(x,[tag(t)])), '눌러서 시간 계획을 적어보세요');
     tile('study', data.kids.map(k=>{
       const mine = data.study.filter(x=>x.kid===k.id), t = mine.filter(x=>x.date===today);
-      const week = mine.filter(x=>x.done&&x.date>=toStr(from)&&x.date<=today);
-      const min = week.reduce((a,x)=>a+(x.min||0),0);
-      return line(`오늘 ${t.filter(x=>x.done).length}/${t.length} · 7일 ${week.length}회${min?' '+min+'분':''}`,[tag(k.name)]);
+      return line(t.length?`${t.filter(x=>x.done).length}/${t.length} 완료`:'오늘 기록 없음',[tag(k.name)]);
     }), '아이를 추가해주세요');
   }
   // 상세 화면은 주소(#todo 등)로 열려서 휴대폰 뒤로가기로 돌아올 수 있음

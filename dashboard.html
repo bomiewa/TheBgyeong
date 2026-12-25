@@ -37,7 +37,7 @@ h2{font-size:15px;font-weight:600}
 .today-sub{font-size:12px;color:#69756c}
 .meter{height:7px;border-radius:4px;background:#eef1ed;margin-top:8px}
 .meter i{display:block;height:100%;border-radius:4px;background:#f2b705}
-.tiles{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;grid-template-rows:minmax(0,1.4fr) minmax(0,1fr);gap:10px;min-height:0}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);grid-template-rows:minmax(0,1.9fr) minmax(0,1fr);gap:10px;min-height:0}
 .t-main{grid-row:span 2}
 .tile{padding:14px;display:flex;flex-direction:column;min-height:0}
 .tile:active,.tile:focus-visible,.go:active,.stat:active{border-color:#1f6b3a}
@@ -50,15 +50,19 @@ h2{font-size:15px;font-weight:600}
 .tile .row .text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .tag{font-size:12px;font-weight:600;flex:none}
 .t-main .row:not(.done)::before{content:'';flex:none;width:16px;height:16px;border:1.5px solid #b9c4b8;border-radius:5px}
+#t-study{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:6px}
+#t-study .row{flex-direction:column;border:none;gap:6px;padding:6px 0;font-size:13px;text-align:center}
+#t-study .text{max-width:100%;flex:none}
+#t-study .empty,#t-study .muted{grid-column:1/-1}
 .tag.far{background:#eef1ed;color:#4c584f}
 .tag.c1,.tag.soon{background:#e3f4e6;color:#1f6b3a}
 .tag.c2{background:#ece8fb;color:#54409a}
 .nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
 .go{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:15px;font-weight:700}
 .go i{font-style:normal;font-size:21px;line-height:1}
-.mini{height:100%;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:minmax(0,1fr);text-align:center;font-size:13px;align-items:center}
-.mini .dow{font-size:11px;color:#69756c}
-.mini .today{background:#ffd43b;color:#17251c;border-radius:6px;font-weight:600}
+.mini{height:100%;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:minmax(0,1fr);text-align:center;font-size:17px;align-items:center}
+.mini .dow{font-size:13px;color:#69756c}
+.mini .today{padding:3px 0;background:#ffd43b;color:#17251c;border-radius:6px;font-weight:600}
 .mini .has{text-decoration:underline;text-decoration-color:#f2b705;text-decoration-thickness:3px;text-underline-offset:3px}
 #detail{max-width:900px;margin:0 auto;padding:10px 10px 40px;display:grid;gap:12px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#f4f6f4;padding:6px 0;z-index:1}
@@ -88,6 +92,9 @@ form .grow{flex:1 1 130px}
 .day:hover{background:#f4f6f4}
 .day.today{border-color:#1f6b3a;color:#1f6b3a;font-weight:600}
 .day.sel{background:#ffd43b;color:#17251c}
+.cal .red,.mini .red,#holiday{color:#c62828}
+#holiday{font-size:14px;font-weight:600}
+.mini .red:not(.dow){font-weight:600}
 .day.has::after{content:'';position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#f2b705}
 .hour{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;align-items:center;padding:3px 0;font-size:12px;color:#69756c}
 .hour.now{color:#1f6b3a;font-weight:600}
@@ -105,12 +112,14 @@ form .grow{flex:1 1 130px}
   .stat,.weather{padding:7px 12px}
   .stat{grid-column:span 2}
   .weather-temp,.stat b{font-size:16px;margin:0}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.2fr) minmax(0,1.1fr) minmax(0,.8fr);gap:8px}
+  .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.75fr);gap:8px}
   .t-main{grid-row:auto;grid-column:span 2}
   .tile{padding:10px}
   .tile .row{padding:5px 0;font-size:14px;gap:6px}
   .tile h2{font-size:15px}
-  .mini{font-size:11px}
+  .mini{font-size:13px}
+  .mini .dow{font-size:11px}
+  .mini .today{padding:0}
   .nav{gap:6px}
   .go{flex-direction:column;gap:4px;padding:8px 2px;font-size:12px;letter-spacing:-.03em;white-space:nowrap}
   .today-date{font-size:18px}
@@ -128,7 +137,7 @@ form .grow{flex:1 1 130px}
     <a class="tile t-main" href="#todo"><div class="tile-head"><h2>✅ 오늘 할 일</h2><span class="count" id="n-todos"></span></div><div class="tile-body" id="t-todos"></div></a>
     <a class="tile t-ev" href="#calendar"><div class="tile-head"><h2>📌 다가오는 일정</h2><span class="count" id="n-events"></span></div><div class="tile-body" id="t-events"></div></a>
     <a class="tile t-cal" href="#calendar"><div class="tile-head"><h2>📅 달력</h2><span class="count" id="n-cal"></span></div><div class="tile-body" id="t-cal"></div></a>
-    <a class="tile t-hr" href="#hours"><div class="tile-head"><h2>⏰ 시간대별 할 일</h2><span class="count" id="n-hours"></span></div><div class="tile-body" id="t-hours"></div></a>
+    <a class="tile t-hr" href="#hours"><div class="tile-head"><h2>⏰ 매일 할 일</h2><span class="count" id="n-hours"></span></div><div class="tile-body" id="t-hours"></div></a>
     <a class="tile t-kid" href="#study"><div class="tile-head"><h2>📚 아이들 학습</h2><span class="count" id="n-study"></span></div><div class="tile-body" id="t-study"></div></a>
   </div>
   <nav class="nav" id="nav" aria-label="바로가기"></nav>
@@ -148,7 +157,7 @@ form .grow{flex:1 1 130px}
       <section class="panel" data-view="calendar" hidden>
         <div class="head"><h2>내 일정</h2><span class="muted sel-label"></span></div>
         <form id="event-form"><input type="time" name="time" aria-label="시간 (선택)"><input class="grow" name="text" placeholder="일정" aria-label="일정" required><label class="muted">끝나는 날 (여러 날이면) <input type="date" name="end"></label><button class="btn primary">추가</button></form>
-        <div id="events"></div><div class="related" data-links="calendar"></div>
+        <div id="holiday" class="red"></div><div id="events"></div><div class="related" data-links="calendar"></div>
       </section>
       <section class="panel" data-view="todo" hidden>
         <div class="head"><h2 id="todo-title">오늘 할 일</h2><span class="muted" id="todo-count"></span></div>
@@ -156,7 +165,8 @@ form .grow{flex:1 1 130px}
         <div id="todos"></div><div class="related" data-links="todo"></div>
       </section>
       <section class="panel" data-view="hours" hidden>
-        <div class="head"><h2>시간대별 할 일</h2><span class="muted sel-label"></span></div>
+        <div class="head"><h2>매일 시간대별 할 일</h2></div>
+        <p class="muted" style="margin-bottom:8px">한 번 적으면 매일 나와요.</p>
         <div id="hour-list"></div>
       </section>
       <section class="panel" data-view="staff" hidden>
@@ -304,31 +314,42 @@ form .grow{flex:1 1 130px}
   const forDay = list => list.filter(x => x.date===sel || (sel===today && x.date<today && (!x.done || x.doneDate===today)))
     .sort((a,b)=>(!!a.done-!!b.done)||a.date.localeCompare(b.date));
   const late = x => x.date<sel ? [tag(short(x.date),true)] : [];
+  // 빨간 날: 일요일 + 관공서 공휴일. 음력·대체공휴일은 정해진 날짜라 해마다 추가해야 함 (현재 2028년까지)
+  const FIXED = {'01-01':'새해첫날','03-01':'삼일절','05-01':'노동절','05-05':'어린이날','06-06':'현충일','07-17':'제헌절','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'성탄절'};
+  const MOVING = {
+    '2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴','2027-02-09':'설날 대체공휴일','2027-05-03':'노동절 대체공휴일','2027-05-13':'부처님오신날',
+    '2027-07-19':'제헌절 대체공휴일','2027-08-16':'광복절 대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-04':'개천절 대체공휴일','2027-10-11':'한글날 대체공휴일','2027-12-27':'성탄절 대체공휴일',
+    '2028-01-26':'설날 연휴','2028-01-27':'설날','2028-01-28':'설날 연휴','2028-05-02':'부처님오신날','2028-10-02':'추석 연휴','2028-10-03':'추석·개천절','2028-10-04':'추석 연휴','2028-10-05':'추석 대체공휴일',
+  };
+  const holiday = d => MOVING[d] || FIXED[d.slice(5)];
+  const isRed = d => holiday(d) || parse(d).getDay()===0;
   const endOf = e => e.end>e.date ? e.end : e.date;
   const span = e => short(e.date)+(endOf(e)>e.date?'~'+short(e.end):'');
   const eventsOn = d => data.events.filter(e=>e.date<=d&&endOf(e)>=d).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
 
   function renderCal(){
     $('cal-title').textContent = month.toLocaleDateString('ko-KR',{year:'numeric',month:'long'});
-    const cells = [...'일월화수목금토'].map(d=>el('div',{className:'dow',textContent:d}));
+    const cells = [...'일월화수목금토'].map((d,i)=>el('div',{className:'dow'+(i?'':' red'),textContent:d}));
     for(let i=0;i<month.getDay();i++) cells.push(el('div'));
     const last = new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
     for(let i=1;i<=last;i++){
       const d = toStr(new Date(month.getFullYear(),month.getMonth(),i));
-      cells.push(el('button',{className:'day'+(d===today?' today':'')+(d===sel?' sel':'')+(eventsOn(d).length?' has':''),textContent:i,
-        ariaLabel:short(d)+(eventsOn(d).length?' 일정 있음':''),onclick:()=>{sel=d;render();}}));
+      cells.push(el('button',{className:'day'+(d===today?' today':'')+(d===sel?' sel':'')+(isRed(d)?' red':'')+(eventsOn(d).length?' has':''),textContent:i,
+        ariaLabel:short(d)+(holiday(d)?' '+holiday(d):'')+(eventsOn(d).length?' 일정 있음':''),onclick:()=>{sel=d;render();}}));
     }
     $('cal').replaceChildren(...cells);
   }
+  // 시간대별 할 일은 매일 반복. 예전에 날짜별로 적은 것이 있으면 그날만 그것을 보여줌
+  const hoursOn = d => ({...data.hours.daily,...data.hours[d]});
   function renderHours(){
-    const day = data.hours[sel]||{}, now = new Date().getHours();
+    const day = hoursOn(sel), now = new Date().getHours();
     $('hour-list').replaceChildren(...Array.from({length:24},(_,h)=>h).filter(h=>h>=6||day[h]||eventsOn(sel).some(e=>e.time&&+e.time.slice(0,2)===h)).map(h=>
       el('label',{className:'hour'+(sel===today&&h===now?' now':'')}, pad(h)+':00', el('div',{},
         ...eventsOn(sel).filter(e=>e.time&&+e.time.slice(0,2)===h).map(e=>tag(e.time+' '+e.text)),
-        el('input',{value:day[h]||'',ariaLabel:h+'시 할 일',oninput:e=>{
-          const target = data.hours[sel] ||= {};
-          if(e.target.value.trim()) target[h]=e.target.value; else delete target[h];
-          if(!Object.keys(target).length) delete data.hours[sel];
+        el('input',{value:day[h]||'',ariaLabel:h+'시 매일 할 일',oninput:e=>{
+          const daily = data.hours.daily ||= {};
+          if(e.target.value.trim()) daily[h]=e.target.value; else delete daily[h];
+          if(data.hours[sel]) delete data.hours[sel][h];
           save();
         }})))));
   }
@@ -398,11 +419,11 @@ form .grow{flex:1 1 130px}
     const last = new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
     $('n-cal').textContent = now.toLocaleDateString('ko-KR',{month:'long'});
     $('t-cal').replaceChildren(el('div',{className:'mini'},
-      ...[...'일월화수목금토'].map(d=>el('span',{className:'dow',textContent:d})),
+      ...[...'일월화수목금토'].map((d,i)=>el('span',{className:'dow'+(i?'':' red'),textContent:d})),
       ...Array.from({length:first.getDay()},()=>el('span')),
       ...Array.from({length:last},(_,i)=>{
         const d = toStr(new Date(now.getFullYear(),now.getMonth(),i+1));
-        return el('span',{className:(d===today?'today ':'')+(eventsOn(d).length?'has':''),textContent:i+1});
+        return el('span',{className:(d===today?'today ':'')+(isRed(d)?'red ':'')+(eventsOn(d).length?'has':''),textContent:i+1});
       })));
     const next = data.events.filter(e=>endOf(e)>=today).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
     tile('events', next.map(e=>line((e.time&&endOf(e)===e.date?e.time+' ':'')+e.text,[Object.assign(tag(soon(e)),{className:'tag '+(e.date<=today?'':soon(e)==='내일'?'soon':'far')})])), '예정된 일정이 없어요');
@@ -410,12 +431,12 @@ form .grow{flex:1 1 130px}
     $('s-todo').textContent = left+'개';
     $('s-meter').style.width = (todos.length?100*(todos.length-left)/todos.length:0)+'%';
     tile('todos', todos.map(t=>line(t.text,late(t),t.done)), '할 일이 없어요', todos.length?`${todos.length-left}/${todos.length} 완료`:'');
-    const plan = [...Object.entries(data.hours[today]||{}).map(([h,t])=>[pad(h)+':00',t]), ...eventsOn(today).filter(e=>e.time).map(e=>[e.time,e.text])]
+    const plan = [...Object.entries(hoursOn(today)).map(([h,t])=>[pad(h)+':00',t]), ...eventsOn(today).filter(e=>e.time).map(e=>[e.time,e.text])]
       .filter(([t])=>+t.slice(0,2)>=now.getHours()).sort((a,b)=>a[0].localeCompare(b[0]));
-    tile('hours', plan.map(([t,x])=>line(x,[tag(t)])), '눌러서 시간 계획을 적어보세요');
+    tile('hours', plan.map(([t,x])=>line(x,[tag(t)])), Object.keys(hoursOn(today)).length?'오늘 남은 일이 없어요':'아직 적은 일이 없어요');
     tile('study', data.kids.map((k,i)=>{
       const mine = data.study.filter(x=>x.kid===k.id), t = mine.filter(x=>x.date===today);
-      return line(t.length?`${t.filter(x=>x.done).length}/${t.length} 완료`:'오늘 기록 없음',[Object.assign(tag(k.name),{className:'tag c'+i%3})]);
+      return line(t.length?`오늘 ${t.filter(x=>x.done).length}/${t.length}`:'기록 없음',[Object.assign(tag(k.name),{className:'tag c'+i%3})]);
     }), '아이를 추가해주세요');
   }
   // 상세 화면은 주소(#todo 등)로 열려서 휴대폰 뒤로가기로 돌아올 수 있음
@@ -434,6 +455,7 @@ form .grow{flex:1 1 130px}
     if(!$('home').hidden){ renderHome(); return; }
     document.querySelectorAll('.sel-label').forEach(n=>n.textContent=short(sel));
     renderCal();
+    $('holiday').textContent = holiday(sel)?`${holiday(sel)} · 쉬는 날`:'';
     fill('events', eventsOn(sel).map(e=>row('events',e,{check:false,tags:[endOf(e)>e.date&&tag(span(e)),e.time&&tag(e.time)].filter(Boolean),text:e.text})), '일정이 없어요');
     const todos = forDay(data.todos);
     $('todo-title').textContent = sel===today?'오늘 할 일':short(sel)+' 할 일';

@@ -37,8 +37,11 @@ h2{font-size:15px;font-weight:600}
 .today-sub{font-size:12px;color:#69756c}
 .meter{height:7px;border-radius:4px;background:#eef1ed;margin-top:8px}
 .meter i{display:block;height:100%;border-radius:4px;background:#f2b705}
-.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);grid-template-rows:minmax(0,1.9fr) minmax(0,1fr);gap:10px;min-height:0}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) minmax(0,2fr);gap:10px;min-height:0}
 .t-main{grid-row:span 2}
+.t-cal{grid-column:span 2}
+.cal-split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+#t-events{border-left:1px solid #eef1ed;padding-left:14px}
 .tile{padding:14px;display:flex;flex-direction:column;min-height:0}
 .tile:active,.tile:focus-visible,.go:active,.stat:active{border-color:#1f6b3a}
 .tile h2{font-size:16px;font-weight:700}
@@ -112,8 +115,12 @@ form .grow{flex:1 1 130px}
   .stat,.weather{padding:7px 12px}
   .stat{grid-column:span 2}
   .weather-temp,.stat b{font-size:16px;margin:0}
-  .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.75fr);gap:8px}
+  .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr) minmax(0,.75fr) minmax(0,1.4fr);gap:8px}
   .t-main{grid-row:auto;grid-column:span 2}
+  .cal-split{gap:8px}
+  #t-study{gap:2px}
+  #t-study .row{font-size:12px;letter-spacing:-.05em}
+  #t-events{padding-left:8px}
   .tile{padding:10px}
   .tile .row{padding:5px 0;font-size:14px;gap:6px}
   .tile h2{font-size:15px}
@@ -135,10 +142,12 @@ form .grow{flex:1 1 130px}
   </div>
   <div class="tiles">
     <a class="tile t-main" href="#todo"><div class="tile-head"><h2>✅ 오늘 할 일</h2><span class="count" id="n-todos"></span></div><div class="tile-body" id="t-todos"></div></a>
-    <a class="tile t-ev" href="#calendar"><div class="tile-head"><h2>📌 다가오는 일정</h2><span class="count" id="n-events"></span></div><div class="tile-body" id="t-events"></div></a>
-    <a class="tile t-cal" href="#calendar"><div class="tile-head"><h2>📅 달력</h2><span class="count" id="n-cal"></span></div><div class="tile-body" id="t-cal"></div></a>
     <a class="tile t-hr" href="#hours"><div class="tile-head"><h2>⏰ 매일 할 일</h2><span class="count" id="n-hours"></span></div><div class="tile-body" id="t-hours"></div></a>
     <a class="tile t-kid" href="#study"><div class="tile-head"><h2>📚 아이들 학습</h2><span class="count" id="n-study"></span></div><div class="tile-body" id="t-study"></div></a>
+    <a class="tile t-cal" href="#calendar">
+      <div class="tile-head"><h2>📅 달력 · 일정</h2><span class="count" id="n-cal"></span></div>
+      <div class="cal-split"><div class="tile-body" id="t-cal"></div><div class="tile-body" id="t-events"></div></div><span id="n-events" hidden></span>
+    </a>
   </div>
   <nav class="nav" id="nav" aria-label="바로가기"></nav>
   <nav class="strip" id="strip" aria-label="자주 쓰는 자료"></nav>

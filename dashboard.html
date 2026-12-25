@@ -13,9 +13,10 @@ h2{font-size:15px;font-weight:600}
 .today-card{background:#fff;border:1px solid #e8e8e6;border-radius:12px;padding:16px;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .today-date{font-size:22px;font-weight:600}
 .today-sub{font-size:12px;color:#777;margin-top:4px}
-.weather{display:flex;align-items:center;gap:12px}
-.weather-icon{font-size:34px;line-height:1}
-.weather-temp{font-size:22px;font-weight:600}
+.places{display:flex;gap:28px}
+.place{font-size:12px;font-weight:600;color:#3b6d11}
+.weather-temp{font-size:19px;font-weight:600;white-space:nowrap}
+.weather .today-sub{margin-top:2px;white-space:nowrap}
 .loc-link{background:none;border:none;padding:4px 0;font:inherit;font-size:12px;color:#185fa5;cursor:pointer;text-decoration:underline}
 .today-card{margin:0;padding:10px 16px;flex-wrap:nowrap}
 .links{display:flex;flex-direction:column;gap:6px;font-size:13px;text-align:right;white-space:nowrap}
@@ -77,9 +78,11 @@ form .grow{flex:1 1 130px}
   #home{padding:8px;gap:8px}
   .tile{padding:10px}
   .mini{font-size:11px}
-  .today-card{padding:10px 12px;gap:8px}
+  .today-card{padding:10px 12px;gap:8px;flex-wrap:wrap}
   .today-date,.weather-temp{font-size:16px}
-  .weather-icon{display:none}
+  .places{order:3;width:100%;gap:8px}
+  .places .weather{flex:1;min-width:0}
+  .links{flex-direction:row;gap:12px}
 }
 </style>
 </head>
@@ -90,15 +93,8 @@ form .grow{flex:1 1 130px}
       <div class="today-date" id="today-date"></div>
       <div class="today-sub" id="today-year"></div>
     </div>
-    <div class="weather">
-      <span class="weather-icon" id="weather-icon" aria-hidden="true"></span>
-      <div>
-        <div class="weather-temp" id="weather-temp">날씨 불러오는 중...</div>
-        <div class="today-sub" id="weather-detail"></div>
-        <div class="today-sub"><span id="weather-place"></span> · <button class="loc-link" id="weather-locate">현재 위치로 변경</button></div>
-      </div>
-    </div>
-    <div class="links"><a href="index.html">펜션 업무</a><a href="#backup">백업</a></div>
+    <div class="places" id="weather"></div>
+  <div class="links"><a href="index.html">펜션 업무</a><a href="#backup">백업</a></div>
   </div>
   <div class="tiles">
     <a class="tile" href="#calendar"><div class="tile-head"><h2>달력</h2><span class="muted" id="n-cal"></span></div><div class="tile-body" id="t-cal"></div></a>
@@ -160,10 +156,11 @@ form .grow{flex:1 1 130px}
 <script>
 // ── 오늘 날짜 + 날씨 (Open-Meteo, API 키 불필요) ──────────
 (() => {
-  const DEFAULT_PLACE = {name:'서울', lat:37.5665, lon:126.978}; // 펜션 위치로 바꾸세요
+  const PLACES = [
+    {name:'구미', lat:36.12, lon:128.34},
+    {name:'예천 풍양면', lat:36.51, lon:128.30},
+  ];
   const $ = id => document.getElementById(id);
-  let place = DEFAULT_PLACE;
-  try { place = JSON.parse(localStorage.getItem('weatherPlace')) || DEFAULT_PLACE; } catch(e) {}
 
   function showDate(){
     const d = new Date();
@@ -183,38 +180,30 @@ form .grow{flex:1 1 130px}
     return ['','날씨 정보'];
   }
 
+  function showWeather(list){
+    $('weather').replaceChildren(...PLACES.map((place,i) => {
+      const w = list && list[i], box = document.createElement('div');
+      box.className = 'weather';
+      const add = (cls,text) => { const n=document.createElement('div'); n.className=cls; n.textContent=text; box.append(n); };
+      add('place', place.name);
+      if(!w){ add('today-sub', list ? '날씨를 불러오지 못했어요' : '불러오는 중...'); return box; }
+      const [icon,text] = describe(w.current.weather_code), rain = w.daily.precipitation_probability_max[0];
+      add('weather-temp', `${icon} ${Math.round(w.current.temperature_2m)}° ${text}`);
+      add('today-sub', `${Math.round(w.daily.temperature_2m_min[0])}° / ${Math.round(w.daily.temperature_2m_max[0])}°`+(rain==null?'':` · 강수 ${rain}%`));
+      return box;
+    }));
+  }
   async function loadWeather(){
-    const target = place;
-    $('weather-place').textContent = target.name;
     try {
-      const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lon}`+
+      const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${PLACES.map(p=>p.lat)}&longitude=${PLACES.map(p=>p.lon)}`+
         '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1');
       if(!res.ok) throw new Error('HTTP '+res.status);
-      const w = await res.json();
-      if(target!==place) return; // 그사이 위치가 바뀜
-      const [icon,text] = describe(w.current.weather_code);
-      const rain = w.daily.precipitation_probability_max[0];
-      $('weather-icon').textContent = icon;
-      $('weather-temp').textContent = `${Math.round(w.current.temperature_2m)}° ${text}`;
-      $('weather-detail').textContent = `최저 ${Math.round(w.daily.temperature_2m_min[0])}° / 최고 ${Math.round(w.daily.temperature_2m_max[0])}°`+
-        (rain==null ? '' : ` · 강수확률 ${rain}%`);
-    } catch(e) {
-      if(target!==place) return;
-      $('weather-icon').textContent = '';
-      $('weather-temp').textContent = '날씨를 불러오지 못했어요';
-      $('weather-detail').textContent = '';
-    }
+      showWeather(await res.json());
+    } catch(e) { showWeather([]); }
+    window.dispatchEvent(new Event('resize')); // 머리글 높이가 바뀌면 아래 칸을 다시 맞춤
   }
 
-  $('weather-locate').onclick = () => {
-    if(!navigator.geolocation){ alert('이 브라우저에서는 위치를 사용할 수 없어요'); return; }
-    navigator.geolocation.getCurrentPosition(p => {
-      place = {name:'현재 위치', lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2)};
-      try { localStorage.setItem('weatherPlace', JSON.stringify(place)); } catch(e) {}
-      loadWeather();
-    }, () => alert('위치를 가져오지 못했어요. 브라우저의 위치 권한을 확인해주세요'), {timeout:10000});
-  };
-
+  showWeather();
   showDate(); loadWeather();
   setInterval(showDate, 60*1000);
   setInterval(loadWeather, 30*60*1000);

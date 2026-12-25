@@ -27,14 +27,14 @@ h2{font-size:15px;font-weight:600}
 .logo{font-size:13px;font-weight:700;color:#fff;background:#1f6b3a;border-radius:9px;padding:8px 9px}
 .today-date{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .top .muted{flex:1}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .places{display:contents}
 .stat,.weather,.tile,.go{background:#fff;border:1px solid #e4e9e3;border-radius:14px;color:inherit;text-decoration:none;min-width:0;overflow:hidden;box-shadow:0 1px 3px rgba(23,37,28,.05)}
 .stat,.weather{padding:10px 14px}
 .place,.stat span{display:block;font-size:13px;color:#69756c}
 .weather-temp,.stat b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;margin:2px 0}
 .stat *,.weather *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.today-sub,.stat em{display:block;font-size:12px;font-style:normal;color:#69756c}
+.today-sub{font-size:12px;color:#69756c}
 .meter{height:7px;border-radius:4px;background:#eef1ed;margin-top:8px}
 .meter i{display:block;height:100%;border-radius:4px;background:#f2b705}
 .tiles{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;grid-template-rows:minmax(0,1.4fr) minmax(0,1fr);gap:10px;min-height:0}
@@ -103,6 +103,7 @@ form .grow{flex:1 1 130px}
   #home{padding:8px;gap:8px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .stat,.weather{padding:7px 12px}
+  .stat{grid-column:span 2}
   .weather-temp,.stat b{font-size:16px;margin:0}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.2fr) minmax(0,1.1fr) minmax(0,.8fr);gap:8px}
   .t-main{grid-row:auto;grid-column:span 2}
@@ -122,7 +123,6 @@ form .grow{flex:1 1 130px}
   <div class="stats">
     <div class="places" id="weather"></div>
     <a class="stat" href="#todo"><span>남은 할 일</span><b id="s-todo"></b><div class="meter"><i id="s-meter"></i></div></a>
-    <a class="stat" href="#calendar"><span>다음 일정</span><b id="s-next"></b><em id="s-when"></em></a>
   </div>
   <div class="tiles">
     <a class="tile t-main" href="#todo"><div class="tile-head"><h2>✅ 오늘 할 일</h2><span class="count" id="n-todos"></span></div><div class="tile-body" id="t-todos"></div></a>
@@ -406,8 +406,6 @@ form .grow{flex:1 1 130px}
       })));
     const next = data.events.filter(e=>endOf(e)>=today).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
     tile('events', next.map(e=>line((e.time&&endOf(e)===e.date?e.time+' ':'')+e.text,[Object.assign(tag(soon(e)),{className:'tag '+(e.date<=today?'':soon(e)==='내일'?'soon':'far')})])), '예정된 일정이 없어요');
-    $('s-next').textContent = next[0]?next[0].text:'없음';
-    $('s-when').textContent = next[0]?[soon(next[0]),next[0].time].filter(Boolean).join(' '):'';
     const todos = forDay(data.todos), left = todos.filter(t=>!t.done).length;
     $('s-todo').textContent = left+'개';
     $('s-meter').style.width = (todos.length?100*(todos.length-left)/todos.length:0)+'%';
